@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lepza External soon...">
+    <meta name="theme-color" content="#050505">
+    <title>lepza.fun</title>
+    <link rel="icon" type="image/png" sizes="128x128" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+    </script>
+</head>
+<body>
+    <div class="load-curtain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="orb orb-a" aria-hidden="true"></div>
+    <div class="orb orb-b" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <a class="brand" href="#top" aria-label="Lepza home">
+                <img class="brand-logo" src="lepza-logo.png" alt="Lepza" width="720" height="250">
+            </a>
+
+            <nav class="nav" id="nav" aria-label="Main menu">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#visualizer" class="nav-link">Visualizer</a>
+                <a href="#configs" class="nav-link">Config Studio</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+
+            <div class="header-actions">
+                <a class="btn btn-sm" href="#download">Download</a>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero container" id="hero">
+            <div class="hero-copy">
+                <div class="eyebrow rise"><span class="pulse"></span> LEPZA / Roblox External · BETA</div>
+                <h1 class="rise">Everything in place.<br><span class="muted">Nothing extra.</span></h1>
+                <p class="lead rise">
+                    Lepza brings a monochrome interface, a live music visualizer and a config
+                    studio into one overlay experience. Open, connect, play.
+                </p>
+                <div class="hero-actions rise">
+                    <a class="btn" href="#download">Get the app <span aria-hidden="true">↗</span></a>
+                    <a class="btn btn-ghost" href="#features">Explore features <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="hero-meta rise">
+                    <div><strong>01</strong><span>Monochrome</span></div>
+                    <div><strong>02</strong><span>Instant attach</span></div>
+                    <div><strong>03</strong><span>Zero setup</span></div>
+                </div>
+            </div>
+
+            <div class="stage reveal">
+                <div class="stage-body">
+                    <!-- MENU SCREEN -->
+                    <div class="screen is-active" id="screen-menu" role="tabpanel" aria-hidden="false">
+                        <div class="mm-scale">
+                        <div class="menu-mock" id="tiltMenu">
+                            <img class="mm-logo" src="lepza-logo.png" alt="Lepza" width="720" height="250">
+                            <div class="mm-tabbar" id="mmTabbar" role="tablist" aria-label="Menu tabs"></div>
+                            <div class="mm-version">version-2c6fd5e09aaf4cfa</div>
+
+                            <aside class="mm-side" aria-label="Menu groups">
+                                <button type="button" class="mm-nav is-active" data-group="0">
+                                    <svg viewBox="0 0 20 20" class="mm-ic"><circle cx="10" cy="10" r="5.5"/><path d="M1.5 10H6M14 10h4.5M10 1.5V6M10 14v4.5"/></svg>
+                                    <span>Combat</span>
+                                </button>
+                                <button type="button" class="mm-nav" data-group="1">
+                                    <svg viewBox="0 0 20 20" class="mm-ic"><circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="2.3" class="mm-fill"/></svg>
+                                    <span>Visuals</span>
+                                </button>
+                                <button type="button" class="mm-nav" data-group="2">
+                                    <svg viewBox="0 0 20 20" class="mm-ic"><path d="M3.5 4.5h13M3.5 10h13M3.5 15.5h13"/><circle cx="7" cy="4.5" r="1.7" class="mm-fill"/><circle cx="10" cy="10" r="1.7" class="mm-fill"/><circle cx="13" cy="15.5" r="1.7" class="mm-fill"/></svg>
+                                    <span>Misc</span>
+                                </button>
+                                <button type="button" class="mm-nav" data-group="3">
+                                    <svg viewBox="0 0 20 20" class="mm-ic"><circle cx="10" cy="10" r="4.8"/><path d="M16.2 10H18M13.1 15.4 14 16.9M6.9 15.4 6 16.9M3.8 10H2M6.9 4.6 6 3.1M13.1 4.6 14 3.1"/></svg>
+                                    <span>Configs</span>
+                                </button>
+                            </aside>
+
+                            <div class="mm-main">
+                                <!-- COMBAT / AIMBOT -->
+                                <div class="mm-state is-active" data-group="0" data-sub="0">
+                                    <section class="mm-panel p1">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Aimbot</strong>
+                                            <small>Core aimbot behaviour and target filters</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-row"><span>Enabled</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Team Check</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Knocked Check</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Wall Check</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Sticky Aim</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Prediction</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Shake</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Stutter</span><span class="mm-sw"></span></div>
+                                            <div class="mm-curve">
+                                                <span>Smoothness Curve:</span>
+                                                <div class="mm-graph">
+                                                    <svg viewBox="0 0 200 72" preserveAspectRatio="none"><path d="M0 72C34 71 60 59 92 38S152 8 200 3"/></svg>
+                                                </div>
+                                                <div class="mm-axis"><span>0.0</span><span>1.0</span></div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <section class="mm-panel p2">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Aimbot Settings</strong>
+                                            <small>Method, hit part, smoothing and range</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-combo"><span>Camera</span><i></i></div>
+                                            <div class="mm-combo"><span>Head</span><i></i></div>
+                                            <div class="mm-combo"><span>Head</span><i></i></div>
+                                            <div class="mm-combo"><span>Linear</span><i></i></div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Smoothness</span><b>0.000</b></div>
+                                                <div class="mm-track"><i style="width:0%"></i><em style="left:0%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Range</span><b>100</b></div>
+                                                <div class="mm-track"><i style="width:55%"></i><em style="left:55%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>FOV</span><b>100</b></div>
+                                                <div class="mm-track"><i style="width:85%"></i><em style="left:85%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>FOV Thickness</span><b>1.0</b></div>
+                                                <div class="mm-track"><i style="width:10%"></i><em style="left:10%"></em></div>
+                                            </div>
+                                            <div class="mm-key">Aimbot Key: [ Always ]</div>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <!-- COMBAT / TRIGGERBOT -->
+                                <div class="mm-state" data-group="0" data-sub="1">
+                                    <section class="mm-panel p1">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Triggerbot</strong>
+                                            <small>Automatically fire when a target is in range</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-row"><span>Enabled</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Team Check</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Knocked Check</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Wall Check</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Advanced FOV</span><span class="mm-sw"></span></div>
+                                            <div class="mm-key">Triggerbot Key: [ Always ]</div>
+                                        </div>
+                                    </section>
+                                    <section class="mm-panel p2">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Triggerbot Settings</strong>
+                                            <small>Delay, hold time and activation key</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Radius</span><b>20</b></div>
+                                                <div class="mm-track"><i style="width:33%"></i><em style="left:33%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Range</span><b>100</b></div>
+                                                <div class="mm-track"><i style="width:55%"></i><em style="left:55%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Delay (ms)</span><b>0</b></div>
+                                                <div class="mm-track"><i style="width:0%"></i><em style="left:0%"></em></div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <!-- COMBAT / HITBOX -->
+                                <div class="mm-state" data-group="0" data-sub="2">
+                                    <section class="mm-panel p1">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Hitbox</strong>
+                                            <small>Expand hitboxes for easier targeting</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-row"><span>Enabled</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Show Hitbox</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Walk Through</span><span class="mm-sw"></span></div>
+                                        </div>
+                                    </section>
+                                    <section class="mm-panel p2">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Hitbox Settings</strong>
+                                            <small>Size, transparency and visual style</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Horizontal Size</span><b>1.0</b></div>
+                                                <div class="mm-track"><i style="width:10%"></i><em style="left:10%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Vertical Size</span><b>1.0</b></div>
+                                                <div class="mm-track"><i style="width:10%"></i><em style="left:10%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Transparency</span><b>0.00</b></div>
+                                                <div class="mm-track"><i style="width:0%"></i><em style="left:0%"></em></div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <!-- VISUALS / ESP -->
+                                <div class="mm-state" data-group="1" data-sub="0">
+                                    <section class="mm-panel p1">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>ESP</strong>
+                                            <small>Player, object and world overlays</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-row"><span>Names</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Distance</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Health</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Tracers</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Team Check</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Chams</span><span class="mm-sw"></span></div>
+                                        </div>
+                                    </section>
+                                    <section class="mm-panel p2">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>ESP Settings</strong>
+                                            <small>Boxes, text, tracers and chams</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-combo"><span>Normal Box</span><i></i></div>
+                                            <div class="mm-combo"><span>Solid</span><i></i></div>
+                                            <div class="mm-combo"><span>Default</span><i></i></div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Font Size</span><b>14</b></div>
+                                                <div class="mm-track"><i style="width:40%"></i><em style="left:40%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Box Thickness</span><b>1.0</b></div>
+                                                <div class="mm-track"><i style="width:0%"></i><em style="left:0%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Tracer Thickness</span><b>1.0</b></div>
+                                                <div class="mm-track"><i style="width:0%"></i><em style="left:0%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>3D ESP Thickness</span><b>1.0</b></div>
+                                                <div class="mm-track"><i style="width:0%"></i><em style="left:0%"></em></div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <!-- VISUALS / COLOURS -->
+                                <div class="mm-state" data-group="1" data-sub="1">
+                                    <section class="mm-panel p1">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>ESP Colors</strong>
+                                            <small>Colour pickers for every ESP element</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-row mm-color"><span>Box Color</span><i class="mm-swatch"></i></div>
+                                            <div class="mm-row mm-color"><span>3D Box Color</span><i class="mm-swatch"></i></div>
+                                            <div class="mm-row mm-color"><span>Name Color</span><i class="mm-swatch"></i></div>
+                                            <div class="mm-row mm-color"><span>Distance Color</span><i class="mm-swatch"></i></div>
+                                            <div class="mm-row mm-color"><span>Tracer Color</span><i class="mm-swatch"></i></div>
+                                            <div class="mm-row mm-color"><span>Chams Color</span><i class="mm-swatch"></i></div>
+                                        </div>
+                                    </section>
+                                    <section class="mm-panel p2">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>FOV Colors</strong>
+                                            <small>Circle and outline colours</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-row mm-color"><span>FOV Color</span><i class="mm-swatch"></i></div>
+                                            <div class="mm-row mm-color"><span>FOV Fill Color</span><i class="mm-swatch"></i></div>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <!-- VISUALS / TEAMS -->
+                                <div class="mm-state" data-group="1" data-sub="2">
+                                    <section class="mm-panel p1">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Teams</strong>
+                                            <small>Team colours and visibility rules</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-empty">
+                                                <strong>No teams found</strong>
+                                                <span>Join a game with teams to list them here.</span>
+                                            </div>
+                                        </div>
+                                    </section>
+                                    <section class="mm-panel p2">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Team Settings</strong>
+                                            <small>Colour and name overrides per team</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-row"><span>ESP Team Check</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Aimbot Team Check</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Triggerbot Team Check</span><span class="mm-sw"></span></div>
+                                            <p class="mm-note">Your own team is always ignored while a Team Check is on. Teams marked Ally are ignored too.</p>
+                                            <div class="mm-btn">Mark All Enemy</div>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <!-- MISC / LOCAL -->
+                                <div class="mm-state" data-group="2" data-sub="0">
+                                    <section class="mm-panel p1">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Local</strong>
+                                            <small>Local player, camera and overlay toggles</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-row"><span>Headless</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Show FOV</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Show FOV Fill</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Crosshair</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Camera FOV</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Cache NPCs</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Keybind List</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Stream Proof</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Music Overlay</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Audio Visualizer</span><span class="mm-sw"></span></div>
+                                        </div>
+                                    </section>
+                                    <section class="mm-panel p2">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Local Settings</strong>
+                                            <small>Visualizer, camera FOV and keybind list position</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-combo"><span>Bass Bars</span><i></i></div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Visualizer Gain</span><b>1.00x</b></div>
+                                                <div class="mm-track"><i style="width:30%"></i><em style="left:30%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Camera FOV</span><b>70</b></div>
+                                                <div class="mm-track"><i style="width:0%"></i><em style="left:0%"></em></div>
+                                            </div>
+                                            <div class="mm-label">Keybind List Position:</div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Position X</span><b>0</b></div>
+                                                <div class="mm-track"><i style="width:0%"></i><em style="left:0%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Position Y</span><b>0</b></div>
+                                                <div class="mm-track"><i style="width:0%"></i><em style="left:0%"></em></div>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <!-- MISC / MOVEMENT -->
+                                <div class="mm-state" data-group="2" data-sub="1">
+                                    <section class="mm-panel p1">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Movement</strong>
+                                            <small>Movement and mobility features</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-row"><span>Noclip</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Jump Power</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Infinite Jump</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Third Person</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Spinbot</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>Fly</span><span class="mm-sw"></span></div>
+                                            <div class="mm-row"><span>WalkSpeed</span><span class="mm-sw"></span></div>
+                                        </div>
+                                    </section>
+                                    <section class="mm-panel p2">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Movement Settings</strong>
+                                            <small>Speeds, distances and movement keybinds</small>
+                                        </div>
+                                        <div class="mm-body">
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Jump Power</span><b>50</b></div>
+                                                <div class="mm-track"><i style="width:4%"></i><em style="left:4%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Spin Speed</span><b>360</b></div>
+                                                <div class="mm-track"><i style="width:13%"></i><em style="left:13%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>TP Distance</span><b>8</b></div>
+                                                <div class="mm-track"><i style="width:29%"></i><em style="left:29%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Fly Speed</span><b>50</b></div>
+                                                <div class="mm-track"><i style="width:21%"></i><em style="left:21%"></em></div>
+                                            </div>
+                                            <div class="mm-slider">
+                                                <div class="mm-slider-top"><span>Walk Speed</span><b>16</b></div>
+                                                <div class="mm-track"><i style="width:0%"></i><em style="left:0%"></em></div>
+                                            </div>
+                                            <div class="mm-key">Fly Key: [ F ]</div>
+                                            <div class="mm-key">WalkSpeed Key: [ V ]</div>
+                                            <div class="mm-hint">Infinite Jump: hold Space</div>
+                                        </div>
+                                    </section>
+                                </div>
+
+                                <!-- CONFIGS / MANAGE -->
+                                <div class="mm-state" data-group="3" data-sub="0">
+                                    <section class="mm-panel p1">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Config Studio</strong>
+                                            <small>Create and save menu profiles</small>
+                                        </div>
+                                        <div class="mm-body mm-body--cfg">
+                                            <div class="mm-hero">
+                                                <span>ACTIVE PROFILE</span>
+                                                <b>default</b>
+                                                <i></i>
+                                            </div>
+                                            <div class="mm-cfg-label">PROFILE NAME</div>
+                                            <div class="mm-field">default</div>
+                                            <div class="mm-btn mm-btn--primary">SAVE PROFILE</div>
+                                            <div class="mm-cfg-label">STORAGE</div>
+                                            <div class="mm-store">
+                                                <i></i>
+                                                <div><b>C:\Lepza\configs</b><span>JSON profiles are stored here</span></div>
+                                            </div>
+                                            <div class="mm-tip"><i></i><span>Tip: name a profile, then save your setup.</span></div>
+                                        </div>
+                                    </section>
+                                    <section class="mm-panel p2">
+                                        <div class="mm-head">
+                                            <i class="mm-accent"></i>
+                                            <strong>Config Library</strong>
+                                            <small>Load, refresh and remove profiles</small>
+                                        </div>
+                                        <div class="mm-body mm-body--cfg">
+                                            <div class="mm-lib-head">
+                                                <span>SAVED PROFILES</span>
+                                                <div class="mm-btn mm-btn--sm">Refresh</div>
+                                            </div>
+                                            <div class="mm-lib-row is-loaded"><span>default</span><i>×</i></div>
+                                            <div class="mm-lib-row"><span>rivals</span><i>×</i></div>
+                                            <div class="mm-lib-row"><span>test</span><i>×</i></div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mock-caption"><span class="pulse"></span> REAL INTERFACE · MONOCHROME</div>
+            </div>
+        </section>
+
+        <!-- MARQUEE -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span>OVERLAY</span><b>/</b><span>CONFIG STUDIO</span><b>/</b><span>MUSIC</span><b>/</b>
+                <span>VISUALIZER</span><b>/</b><span>MONOCHROME</span><b>/</b><span>INSTANT ATTACH</span><b>/</b>
+                <span>OVERLAY</span><b>/</b><span>CONFIG STUDIO</span><b>/</b><span>MUSIC</span><b>/</b>
+                <span>VISUALIZER</span><b>/</b><span>MONOCHROME</span><b>/</b><span>INSTANT ATTACH</span><b>/</b>
+            </div>
+        </div>
+
+        <!-- FEATURES -->
+        <section class="section container" id="features">
+            <div class="section-head reveal">
+                <span class="index">01 / FEATURES</span>
+                <h2>One interface. <span class="muted">Everything under control.</span></h2>
+                <p>No useless colours, no clutter. Just a fast, clean experience that does its job.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature reveal">
+                    <span class="feature-num">01</span>
+                    <div class="feature-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <h3>Monochrome design</h3>
+                    <p>Black surfaces, white accents. Poppins typography, smooth transitions and panels that never get in the way.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature-num">02</span>
+                    <div class="feature-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <h3>Live music overlay</h3>
+                    <p>Track, artist, album art, next/previous and seek. Visible while the menu is closed, fully controllable when it is open.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature-num">03</span>
+                    <div class="feature-icon" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+                    <h3>Config Studio</h3>
+                    <p>Save, load, delete and apply your settings instantly. Switch profiles with one click and keep everything in place.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature-num">04</span>
+                    <div class="feature-icon" aria-hidden="true"><em></em></div>
+                    <h3>Instant attach</h3>
+                    <p>Connects automatically when a game opens and waits when it closes. Rejoin the same game or a new one without touching anything.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature-num">05</span>
+                    <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 3 12 2-6h6"/></svg></div>
+                    <h3>Bass-reactive visualizer</h3>
+                    <p>Bass Bars, Spectrum and Pulse modes. Scales itself with the song and never misses the rhythm.</p>
+                </article>
+                <article class="feature reveal">
+                    <span class="feature-num">06</span>
+                    <div class="feature-icon" aria-hidden="true"><div class="mini-window"></div></div>
+                    <h3>Light and quiet</h3>
+                    <p>Low CPU usage, single-pass audio analysis and a fast 10 ms state check. It never breaks your game flow.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- VISUALIZER -->
+        <section class="section visualizer" id="visualizer">
+            <div class="container viz-wrap">
+                <div class="viz-copy reveal">
+                    <span class="index">02 / VISUALIZER</span>
+                    <h2>See the <span class="muted">sound.</span></h2>
+                    <p>
+                        Three modes, one goal: feel the energy of the music on screen.
+                        DAC, speakers or headphones — everything playing on the system is analysed.
+                    </p>
+                    <div class="modes">
+                        <div class="mode"><span>00</span><strong>Bass Bars</strong><p>Columns that rise with the low end.</p></div>
+                        <div class="mode"><span>01</span><strong>Spectrum</strong><p>A real ten-band frequency view.</p></div>
+                        <div class="mode"><span>02</span><strong>Pulse</strong><p>Rings that breathe with the mix.</p></div>
+                    </div>
+                </div>
+
+                <div class="viz-stage reveal">
+                    <div class="music-mock" aria-hidden="true">
+                        <div class="mu-viz" id="musicViz"></div>
+                        <div class="mu-content">
+                            <div class="mu-head"><span>LEPZA&nbsp; / &nbsp;Music</span><span class="mu-min"></span></div>
+                            <div class="mu-top">
+                                <div class="mu-art">
+                                    <svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+                                </div>
+                                <div class="mu-info">
+                                    <strong>Example Track</strong>
+                                    <span>Artist Name</span>
+                                    <small>Album Name</small>
+                                </div>
+                            </div>
+                            <div class="mu-progress"><i></i></div>
+                            <div class="mu-times"><span>0:43</span><span>2:39</span></div>
+                            <div class="mu-controls">
+                                <span class="mu-btn"><svg viewBox="0 0 24 24"><path d="M18 5v14L8 12l10-7zM6 5v14"/></svg></span>
+                                <span class="mu-btn play"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></span>
+                                <span class="mu-btn"><svg viewBox="0 0 24 24"><path d="M6 5v14l10-7L6 5zM18 5v14"/></svg></span>
+                            </div>
+                            <div class="mu-volume">
+                                <span>VOLUME</span>
+                                <div class="mu-track"><i style="width:70%"></i><em style="left:70%"></em></div>
+                                <b>70%</b>
+                            </div>
+                            <div class="mu-status"><span class="pulse"></span> Playing</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONFIGS -->
+        <section class="section container" id="configs">
+            <div class="split">
+                <div class="split-copy reveal">
+                    <span class="index">03 / CONFIG STUDIO</span>
+                    <h2>Your setup. <span class="muted">Save it. Move on.</span></h2>
+                    <p>
+                        Profiles live as cards. Save, load and delete with one click.
+                        Status messages tell you exactly what happened at every step.
+                    </p>
+                    <ul class="check-list">
+                        <li>Create a new profile in one click</li>
+                        <li>Load existing settings instantly</li>
+                        <li>Delete profiles safely</li>
+                        <li>Cards stay centred at all times</li>
+                    </ul>
+                </div>
+
+                <div class="config-cards reveal">
+                    <div class="config-card">
+                        <div class="config-icon">◇</div>
+                        <div><strong>default</strong><span>Clean defaults · starter profile</span></div>
+                        <button type="button" aria-label="Load default profile">↗</button>
+                    </div>
+                    <div class="config-card selected">
+                        <div class="config-icon">◆</div>
+                        <div><strong>rivals</strong><span>Visual settings · active profile</span></div>
+                        <button type="button" aria-label="Load rivals profile">✓</button>
+                    </div>
+                    <div class="config-card new">
+                        <div class="config-icon">+</div>
+                        <div><strong>New config</strong><span>Name it and save</span></div>
+                        <button type="button" aria-label="Create new profile">+</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOWNLOAD / BETA NOTICE -->
+        <section class="section download" id="download">
+            <div class="container download-inner reveal">
+                <span class="index">04 / DOWNLOAD</span>
+                <div class="download-stage">
+                    <div class="download-notice">
+                        <span class="notice-tag">BETA</span>
+                        <strong>Currently in beta.</strong>
+                        <p>No public release or download is available yet. Private testing is still in progress.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section container" id="faq">
+            <div class="section-head reveal">
+                <span class="index">05 / FAQ</span>
+                <h2>Good to know.</h2>
+            </div>
+            <div class="faq-list reveal">
+                <div class="faq-item">
+                    <button type="button" aria-expanded="false"><span>When does the app open?</span><i>+</i></button>
+                    <div class="faq-panel"><p>It connects automatically when a game starts. If you leave, it switches to a waiting state and becomes ready again when you return.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" aria-expanded="false"><span>Is the music overlay visible when the menu is closed?</span><i>+</i></button>
+                    <div class="faq-panel"><p>Yes. It sits like a watermark, never blocks clicks, and its controls become active when the menu opens.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" aria-expanded="false"><span>Why does the visualizer move less on some songs?</span><i>+</i></button>
+                    <div class="faq-panel"><p>Each frequency band scales against its own level. Raise Visualizer Gain in the menu to make the response stronger.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" aria-expanded="false"><span>Where are config files stored?</span><i>+</i></button>
+                    <div class="faq-panel"><p>In C:\Lepza\configs. Saved profiles stay there even after the app restarts.</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="brand"><img class="brand-logo" src="lepza-logo.png" alt="Lepza" width="720" height="250"></div>
+            <p>Modern overlay experience. Monochrome, fast, yours. · lepza.fun</p>
+            <span class="footer-year">© <span id="year"></span> Lepza</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
