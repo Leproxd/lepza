@@ -1,7 +1,5 @@
-// dumped by nvx
+// dumped by leprox
 // version-a6be0dc9d0dd480e
-// credits: proohio
-// discord.gg/getnvx
 
 #pragma once
 #include <cstdint>
